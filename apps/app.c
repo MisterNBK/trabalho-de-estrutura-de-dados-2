@@ -2,6 +2,17 @@
 #include "logica.h"
 #include <stdio.h>
 
+
+/** @brief Verifica se um número é primo. */
+int primo(int n, int div){
+    if(n<2){return 1;}
+    if(div == 1){return 1;}
+    if (n % div == 0){return 0;}
+    return primo(n, div - 1);
+}
+
+
+
 /** @brief Executa a interface textual principal do estacionamento. */
 int main() {    
     Estacionamento est;
@@ -17,8 +28,8 @@ int main() {
 
     printf("informe o tamanho da tabela hash: ");
     scanf("%d", &tam_hash);
-    if (tam_hash <= 0) {
-        while(scanf("%d", &tam_hash) != 1 || tam_hash <= 0){
+    if (tam_hash <= 0 || primo(tam_hash, tam_hash - 1) == 0) {
+        while(scanf("%d", &tam_hash) != 1 || tam_hash <= 0 || primo(tam_hash, tam_hash - 1) == 0){
             printf("tamanho invalido\n");
         }
     }
