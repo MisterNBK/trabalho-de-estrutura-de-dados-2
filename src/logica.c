@@ -2,14 +2,17 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+/** @brief Converte metros em centímetros, arredondando para o centímetro mais próximo. */
 int conversorCM(double m) {
     return (int)(m * 100.0 + 0.5);
 }
 
+/** @brief Converte centímetros em metros. */
 double conversorM(int cm) {
     return (double)cm / 100.0;
 }
 
+/** @brief Calcula o índice da tabela hash correspondente ao identificador informado. */
  int indice_hash(const Hash *hash, int id) {
     if (hash == NULL || hash->tamanho <= 0) {
         return 0;
@@ -17,6 +20,7 @@ double conversorM(int cm) {
     return id % hash->tamanho;
 }
 
+/** @brief Busca um veículo na tabela hash pelo identificador. */
  Nohash *buscar_hash(const Estacionamento *est, int id) {
     int idx = indice_hash(est->hash, id);
     Nohash *atual = est->hash->tabela[idx];
@@ -27,6 +31,7 @@ double conversorM(int cm) {
     return atual;
 }
 
+/** @brief Insere um veículo na tabela hash encadeada. */
 bool inserir_hash(Estacionamento *est, Veiculo veiculo) {
     int idx = indice_hash(est->hash, veiculo.id);
     Nohash *novo = (Nohash *)calloc(1, sizeof(Nohash));
@@ -39,6 +44,8 @@ bool inserir_hash(Estacionamento *est, Veiculo veiculo) {
     est->hash->qtd++;
     return true;
 }
+
+/** @brief Remove da tabela hash o veículo identificado pelo ID informado. */
  void remover_hash(Estacionamento *est, int id) {
     int idx = indice_hash(est->hash, id);
     Nohash **atual = &est->hash->tabela[idx];
@@ -54,6 +61,7 @@ bool inserir_hash(Estacionamento *est, Veiculo veiculo) {
     }
 }
 
+/** @brief Ocupa uma vaga, divide o espaço restante e atualiza as estruturas internas. */
 void estaciona(Estacionamento *est, Veiculo *veiculo, Veiculo vaga) {
     avl_rem(&est->vagas, vaga);
     avl_rem(&est->partes, vaga);
@@ -70,6 +78,7 @@ void estaciona(Estacionamento *est, Veiculo *veiculo, Veiculo vaga) {
     }
 }
 
+/** @brief Inicializa o estacionamento, suas AVL e a tabela hash. */
 bool est_ini(Estacionamento *est, int tam_via_cm, int tam_hash_primo) {
     Veiculo vaga_inicial;
     if (est == NULL) {
@@ -115,6 +124,7 @@ bool est_ini(Estacionamento *est, int tam_via_cm, int tam_hash_primo) {
     return true;
 }
 
+/** @brief Tenta estacionar um veículo ou adicioná-lo à fila de espera. */
 Status est_entrar(Estacionamento *est, int id, int tam_cm) {
     Veiculo veiculo;
     No *vaga;
@@ -156,6 +166,7 @@ Status est_entrar(Estacionamento *est, int id, int tam_cm) {
     }
 }
 
+/** @brief Busca um veículo pelo ID e copia seu registro, quando solicitado. */
 bool est_busca(Estacionamento *est, int id, Veiculo *v) {
     Nohash *registro = buscar_hash(est, id);
     if (registro == NULL) {
@@ -167,6 +178,7 @@ bool est_busca(Estacionamento *est, int id, Veiculo *v) {
     return true;
 }
 
+/** @brief Remove da via um veículo estacionado e libera seu espaço. */
 bool est_saida(Estacionamento *est, int id) {
     Nohash *registro = buscar_hash(est, id);
     Veiculo ocupado;
@@ -219,6 +231,7 @@ bool est_saida(Estacionamento *est, int id) {
     return true;
 }
 
+/** @brief Verifica se o primeiro veículo da fila possui vaga compatível. */
 bool est_ver_fila(Estacionamento *est, int *id, int *tam) {
     Nohash *reg;
     No *vaga;
@@ -239,6 +252,7 @@ bool est_ver_fila(Estacionamento *est, int *id, int *tam) {
     return true;
 }
 
+/** @brief Estaciona o primeiro veículo da fila em uma vaga disponível. */
 bool estacionar_fila(Estacionamento *est) {
     Fila *primeiro;
     Nohash *reg;
@@ -268,6 +282,7 @@ bool estacionar_fila(Estacionamento *est) {
     return true;
 }
 
+/** @brief Exibe o estado da via, vagas, tabela hash e fila de espera. */
 void est_exibir(Estacionamento *est) {
     double pct = 0;
     double carga = 0;
@@ -324,6 +339,7 @@ void est_exibir(Estacionamento *est) {
     printf("\n\n");
 }
 
+/** @brief Libera toda a memória alocada pelo estacionamento. */
 void est_del(Estacionamento *est) {
     int i;
     Fila *f;

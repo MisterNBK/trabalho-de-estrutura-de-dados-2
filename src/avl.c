@@ -6,6 +6,8 @@
 
 int fator;
 
+
+/** @brief Retorna a altura armazenada de um nó ou zero para um nó nulo. */
 int altura(No *no){
     if(no == NULL){ return 0;}
     else{
@@ -13,12 +15,14 @@ int altura(No *no){
     }
 }
 
+/** @brief Calcula o fator de balanceamento de um nó. */
 int fator_balanceamento(No *no){
     if(no == NULL){ return 0;}
       
     return altura(no->esq) - altura(no->dir);   
 }
 
+/** @brief Compara dois veículos conforme o critério da árvore AVL. */
 int comparar(AVL *avl, Veiculo v1, Veiculo v2){
     if(avl->criterio == 0){
         if(v1.pos < v2.pos){ return -1; }
@@ -35,6 +39,7 @@ int comparar(AVL *avl, Veiculo v1, Veiculo v2){
     }
 }
 
+/** @brief Realiza uma rotação simples à direita em torno de um nó. */
 No *rotacao_dir(No *no){
     No *aux = no->esq;
     no->esq = aux->dir;
@@ -44,6 +49,7 @@ No *rotacao_dir(No *no){
     return aux;
 }
 
+/** @brief Realiza uma rotação simples à esquerda em torno de um nó. */
 No *rotacao_esq(No *no){
     No *aux = no->dir;
     no->dir = aux->esq;
@@ -53,6 +59,7 @@ No *rotacao_esq(No *no){
     return aux;
 }
 
+/** @brief Atualiza a altura e reequilibra um nó AVL, aplicando rotações quando necessário. */
 No *rebalanco(No *no){
  if(no == NULL){ return NULL; }
 
@@ -83,6 +90,7 @@ if(fator< -1){
 return no;
 }
 
+/** @brief Insere um veículo recursivamente em uma árvore AVL. */
 No *ins(AVL *avl, No *no, Veiculo v, bool teste){
     if(no == NULL){
         no = (No *) calloc(1, sizeof(No));
@@ -109,6 +117,7 @@ No *ins(AVL *avl, No *no, Veiculo v, bool teste){
     return rebalanco(no);
 }
 
+/** @brief Busca o nó com menor chave a partir de um nó informado. */
 No *menor(No *no){
 
     if(no == NULL){ return NULL; }
@@ -118,6 +127,7 @@ No *menor(No *no){
     return no;
 }
 
+/** @brief Remove um veículo recursivamente de uma árvore AVL. */
 No *rem(AVL *avl, No *no, Veiculo v, bool *teste){
     int c;
     if(no == NULL){ return NULL;}
@@ -151,6 +161,7 @@ No *rem(AVL *avl, No *no, Veiculo v, bool *teste){
     return rebalanco(no);
 }
 
+/** @brief Percorre a árvore em ordem e envia cada veículo ao callback informado. */
 void percorrer(No *no, resAVL e, void *c){
     if(no == NULL){ return; }
     percorrer(no->esq, e, c);
@@ -158,6 +169,7 @@ void percorrer(No *no, resAVL e, void *c){
     percorrer(no->dir, e, c);
 }
 
+/** @brief Exibe em ordem os veículos e vagas livres presentes no mapa da via. */
 void exibir_mapa(No *no){
     if(no == NULL){ return; }
     
@@ -172,6 +184,7 @@ void exibir_mapa(No *no){
     exibir_mapa(no->dir);
 }
 
+/** @brief Exibe em ordem as vagas disponíveis e seus dados de balanceamento. */
 void exibir_vagas(No *no){
     if(no == NULL){ return; }
     
@@ -181,6 +194,7 @@ void exibir_vagas(No *no){
     exibir_vagas(no->dir);
 }
 
+/** @brief Libera recursivamente todos os nós de uma árvore. */
 void del(No *no){
     if(no == NULL){ return; }
     del(no->esq);
@@ -188,21 +202,25 @@ void del(No *no){
     free(no);
 }
 
+/** @brief Inicializa uma AVL vazia com o critério de ordenação informado. */
 void avl_ini(AVL *avl, int c){
     avl->raiz = NULL;
     avl->criterio = c;
 }
 
+/** @brief Insere um veículo na árvore AVL. */
 void avl_ins(AVL *avl, Veiculo v){
     bool teste = false;
     avl->raiz = ins(avl, avl->raiz, v, teste);
 }
 
+/** @brief Remove um veículo da árvore AVL. */
 void avl_rem(AVL *avl, Veiculo v){
     bool teste = false;
     avl->raiz = rem(avl, avl->raiz, v, &teste);
 }
 
+/** @brief Busca um veículo na árvore conforme o critério de ordenação. */
 No *avl_busca(AVL *avl, Veiculo v){
     No *no = avl->raiz;
     while(no != NULL){
@@ -218,6 +236,7 @@ No *avl_busca(AVL *avl, Veiculo v){
     return NULL;
 }
 
+/** @brief Busca a menor vaga cuja capacidade seja suficiente para o tamanho informado. */
 No *avl_b_menor(AVL *avl, int tam){
    No *atual = avl->raiz;
    No *vagaL = NULL;
@@ -233,6 +252,7 @@ No *avl_b_menor(AVL *avl, int tam){
     return vagaL;
 }
 
+/** @brief Busca o nó ocupado ou livre imediatamente anterior à posição informada. */
 No *avl_ant(AVL *avl, int pos){
    No *atual = avl->raiz;
    No *ant = NULL;
@@ -248,6 +268,7 @@ No *avl_ant(AVL *avl, int pos){
     return ant;
 }
 
+/** @brief Busca o nó ocupado ou livre imediatamente posterior à posição informada. */
 No *avl_suc(AVL *avl, int pos){
     No *atual = avl->raiz;
     No *suc = NULL;
@@ -262,19 +283,23 @@ No *avl_suc(AVL *avl, int pos){
     return suc;
 }
 
+/** @brief Exibe o mapa completo da via usando a árvore de partes. */
 void avl_exibir_mp(AVL *avl){
     exibir_mapa(avl->raiz);
 }
 
+/** @brief Exibe as vagas disponíveis armazenadas na árvore de vagas. */
 void avl_exibir_vg(AVL *avl){
     exibir_vagas(avl->raiz);
 }
 
+/** @brief Remove todos os nós da AVL e deixa sua raiz vazia. */
 void avl_del(AVL *avl){
     del(avl->raiz);
     avl->raiz = NULL;
 }
 
+/** @brief Percorre toda a AVL em ordem e chama o callback para cada veículo. */
 void avl_percorrer(AVL *avl, resAVL e, void *c){
     percorrer(avl->raiz, e, c);
 }

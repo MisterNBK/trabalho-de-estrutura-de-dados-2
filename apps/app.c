@@ -2,6 +2,7 @@
 #include "logica.h"
 #include <stdio.h>
 
+/** @brief Executa a interface textual principal do estacionamento. */
 int main() {    
     Estacionamento est;
     double via_m = 0.0;
